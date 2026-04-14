@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Tennis Rackets Evolution | IELTS Academic Reading</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --bg-body: #f0f4fa; --text-primary: #1a2c3e; --b1-color: #e6b422; --b2-color: #2c9c6e; --c1-color: #d45c8c; --c2-color: #9b59b6; --shadow-sm: 0 12px 30px rgba(0, 0, 0, 0.05); --radius-xl: 28px; --radius-lg: 20px; --border-light: #e9edf2; --quiz-bg: #ffffff; }
+        body { font-family: 'Inter', sans-serif; background: linear-gradient(145deg, #eef2f9 0%, #e2eaf5 100%); height: 100vh; overflow: hidden; font-size: 0.75rem; }
+        .dashboard { display: flex; height: 100%; width: 100%; }
+        .reading-section { width: 58%; background: rgba(255, 255, 255, 0.96); overflow-y: auto; padding: 1.2rem 1.5rem; border-radius: 0 var(--radius-xl) var(--radius-xl) 0; box-shadow: 10px 0 30px -10px rgba(0, 0, 0, 0.08); border-right: 1px solid rgba(0, 0, 0, 0.05); }
+        .quiz-section { width: 42%; background: #f9fbfd; overflow-y: auto; padding: 1.2rem 1.3rem; border-left: 1px solid rgba(0, 0, 0, 0.05); }
+        .reading-section::-webkit-scrollbar, .quiz-section::-webkit-scrollbar { width: 6px; }
+        .reading-section::-webkit-scrollbar-track { background: #e9ecef; border-radius: 10px; }
+        .reading-section::-webkit-scrollbar-thumb { background: #b9c4cf; border-radius: 10px; }
+        h1 { font-family: 'Merriweather', serif; font-size: 1.4rem; font-weight: 700; background: linear-gradient(135deg, #1f3b4c, #2c5a6e); background-clip: text; -webkit-background-clip: text; color: transparent; margin-bottom: 0.2rem; }
+        .brand-link { display: inline-flex; align-items: center; gap: 8px; background: #f1f5f9; padding: 4px 12px; border-radius: 60px; font-weight: 500; font-size: 0.7rem; color: #1e5f7a; text-decoration: none; transition: 0.2s; margin-bottom: 0.8rem; }
+        .brand-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0.3rem 0 0.6rem; }
+        .legend { display: flex; justify-content: center; gap: 0.8rem; margin: 0 0 1rem 0; position: sticky; top: 0; background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); padding: 0.3rem 0.6rem; border-radius: 60px; z-index: 20; }
+        .dot { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; font-size: 0.65rem; padding: 2px 8px; border-radius: 40px; background: white; }
+        .dot span { width: 8px; height: 8px; border-radius: 20px; display: inline-block; }
+        .v { cursor: pointer; position: relative; display: inline-block; font-weight: 600; border-radius: 8px; padding: 0 2px; transition: background 0.1s; font-size: inherit; }
+        .v.b1 { background: rgba(230, 180, 34, 0.12); border-bottom: 1.5px solid var(--b1-color); }
+        .v.b2 { background: rgba(44, 156, 110, 0.1); border-bottom: 1.5px solid var(--b2-color); }
+        .v.c1 { background: rgba(212, 92, 140, 0.1); border-bottom: 1.5px solid var(--c1-color); }
+        .v.c2 { background: rgba(155, 89, 182, 0.1); border-bottom: 1.5px solid var(--c2-color); }
+        .dynamic-tooltip { position: fixed; z-index: 10000; background: #1e2f3c; color: #f0f3f8; border-radius: 18px; padding: 10px 14px; width: 280px; max-width: 85vw; font-size: 0.7rem; line-height: 1.4; box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3); pointer-events: none; font-family: 'Inter', sans-serif; backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,0.1); }
+        .dynamic-tooltip b { color: #f7d44a; display: block; margin-bottom: 4px; font-size: 0.75rem; }
+        .dynamic-tooltip i { font-size: 0.6rem; color: #bfd7e5; display: inline-block; margin-bottom: 5px; }
+        .dynamic-tooltip .synonym { margin-top: 5px; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 4px; color: #b9e6c9; font-size: 0.65rem; }
+        p { font-family: 'Merriweather', serif; font-size: 0.78rem; line-height: 1.55; color: #1f2f3c; margin-bottom: 0.8rem; text-align: justify; }
+        .vocab-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0 1rem; background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05); font-size: 0.65rem; }
+        .vocab-table th { background: linear-gradient(135deg, #1f3e48 0%, #2c5a6e 100%); color: white; padding: 8px 6px; font-size: 0.68rem; font-weight: 600; text-transform: uppercase; }
+        .vocab-table td { padding: 6px 6px; border-bottom: 1px solid #eef2f8; }
+        .word-cell { font-weight: 700; }
+        .level-badge { display: inline-block; padding: 2px 6px; border-radius: 20px; font-size: 0.55rem; font-weight: 600; margin-left: 5px; }
+        .quiz-card { background: white; border-radius: 20px; margin-bottom: 18px; padding: 0.8rem 1rem; border: 1px solid #eef2f8; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.02); }
+        .section-title { font-size: 0.9rem; font-weight: 700; margin: 12px 0 6px; padding-bottom: 3px; border-bottom: 2px solid var(--b2-color); color: #1f3e48; }
+        .tfng-table { width: 100%; border-collapse: collapse; font-size: 0.68rem; }
+        .tfng-table td, .tfng-table th { border: 1px solid #e2e9f0; padding: 6px 4px; vertical-align: middle; }
+        .tfng-table th { background: #f1f5f9; font-weight: 600; }
+        .statement-cell { background: #fef9e6; font-weight: 500; text-align: left; }
+        .summary-input { display: inline-block; width: 110px; margin: 0 3px; vertical-align: middle; }
+        .summary-input input { width: 100%; padding: 3px 5px; font-size: 0.68rem; border-radius: 30px; border: 1.5px solid #d0dae5; text-align: center; }
+        .btn-submit { background: #2c9c6e; color: white; border: none; padding: 8px 16px; border-radius: 40px; font-weight: 600; font-size: 0.75rem; cursor: pointer; width: 100%; transition: 0.2s; margin-top: 8px; }
+        .btn-submit:hover { background: #237d56; transform: scale(0.98); }
+        .explanation-box { background: #eef2f9; border-radius: 14px; padding: 8px 12px; font-size: 0.68rem; margin-top: 10px; border-left: 4px solid #2c9c6e; display: none; line-height: 1.45; }
+        .explanation-box.show { display: block; }
+        .score-area { background: linear-gradient(105deg, #1f3e48 0%, #17323b 100%); border-radius: 40px; padding: 5px 12px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; color: white; font-weight: 600; font-size: 0.7rem; }
+        .reset-quiz { background: rgba(255,255,245,0.2); border: none; color: white; border-radius: 40px; padding: 4px 12px; cursor: pointer; font-size: 0.65rem; transition: 0.2s; }
+        .reset-quiz:hover { background: rgba(255,255,245,0.35); transform: scale(0.96); }
+        .quiz-header-brand { background: #eef2f9; border-radius: 40px; padding: 5px 10px; margin-bottom: 14px; text-align: center; font-size: 0.7rem; font-weight: 500; display: inline-block; width: 100%; }
+        .ielts-instruction { background: #f0f4fa; padding: 8px 12px; border-radius: 14px; font-size: 0.68rem; margin-bottom: 14px; line-height: 1.4; }
+        @media (max-width: 950px) { .dashboard { flex-direction: column; } .reading-section, .quiz-section { width: 100%; height: 50%; border-radius: 0; } body { overflow: auto; height: auto; } .dashboard { height: auto; } }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <div class="reading-section">
+        <div style="text-align:center;">
+            <h1><i class="fas fa-table-tennis"></i> How tennis rackets have changed</h1>
+            <div class="brand-group">
+                <a href="https://www.facebook.com/nvtielts/" class="brand-link" target="_blank"><i class="fas fa-graduation-cap"></i> IELTS VĂN THẮNG - Academic Hub</a>
+            </div>
+        </div>
+        <div class="legend">
+            <div class="dot"><span style="background: var(--b1-color);"></span> B1</div>
+            <div class="dot"><span style="background: var(--b2-color);"></span> B2</div>
+            <div class="dot"><span style="background: var(--c1-color);"></span> C1</div>
+            <div class="dot"><span style="background: var(--c2-color);"></span> C2</div>
+        </div>
+
+        <!-- READING PASSAGE with all requested vocabulary highlights -->
+        <p>In 2016, the British professional tennis player Andy Murray was <span class="v b2" data-word="ranked" data-level="b2">ranked</span> as the world’s number one. It was an <span class="v b2" data-word="incredible" data-level="b2">incredible</span> <span class="v b2" data-word="achievement" data-level="b2">achievement</span> by any <span class="v b2" data-word="standard" data-level="b2">standard</span> – made even more <span class="v b2" data-word="remarkable" data-level="b2">remarkable</span> by the fact that he did this during a period considered to be one of the strongest in the sport’s history, <span class="v b2" data-word="competing" data-level="b2">competing</span> against <span class="v b2" data-word="the likes of" data-level="b2">the likes of</span> Rafael Nadal, Roger Federer and Novak Djokovic, <span class="v b2" data-word="to name just a few" data-level="b2">to name just a few</span>. Yet five years <span class="v b1" data-word="previously" data-level="b1">previously</span>, he had been <span class="v b2" data-word="regarded" data-level="b2">regarded</span> as a talented <span class="v b2" data-word="outsider" data-level="b2">outsider</span> who entered but never won the <span class="v b2" data-word="major" data-level="b2">major</span> <span class="v b2" data-word="tournaments" data-level="b2">tournaments</span>.</p>
+        <p>Of the changes that <span class="v b2" data-word="account for" data-level="b2">account for</span> this <span class="v b2" data-word="transformation" data-level="b2">transformation</span>, one was <span class="v b1" data-word="visible" data-level="b1">visible</span> and widely <span class="v b2" data-word="publicised" data-level="b2">publicised</span>: in 2011, Murray invited <span class="v b2" data-word="former" data-level="b2">former</span> number one player Ivan Lendl onto his coaching team – a valuable <span class="v b2" data-word="addition" data-level="b2">addition</span> that had a visible impact on the player’s playing style. Another change was so <span class="v b2" data-word="subtle" data-level="b2">subtle</span> <span class="v b2" data-word="as to pass more or less" data-level="b2">as to pass more or less</span> <span class="v b2" data-word="unnoticed" data-level="b2">unnoticed</span>. Like many players, Murray has long <span class="v b2" data-word="preferred" data-level="b2">preferred</span> a <span class="v b1" data-word="racket" data-level="b1">racket</span> that <span class="v b2" data-word="consists of" data-level="b2">consists of</span> two types of <span class="v b1" data-word="string" data-level="b1">string</span>: one for the <span class="v b2" data-word="verticals" data-level="b2">verticals</span> (mains) and another for the <span class="v b2" data-word="horizontals" data-level="b2">horizontals</span> (<span class="v b2" data-word="crosses" data-level="b2">crosses</span>). While he continued to use natural string in the crosses, in 2012 he <span class="v b2" data-word="switched" data-level="b2">switched</span> to a <span class="v b2" data-word="synthetic" data-level="b2">synthetic</span> string for the mains. A small change, perhaps, but its <span class="v b2" data-word="importance" data-level="b2">importance</span> should not be <span class="v b2" data-word="underestimated" data-level="b2">underestimated</span>.</p>
+        <p>The <span class="v b2" data-word="modification" data-level="b2">modification</span> that Murray made is just one of a number of options available to players looking to <span class="v b1" data-word="tweak" data-level="b1">tweak</span> their rackets in order to improve their games. ‘Touring professionals have their rackets <span class="v b2" data-word="customised" data-level="b2">customised</span> to their <span class="v b2" data-word="specific" data-level="b2">specific</span> needs,’ says Colin Triplow, a UK-based professional racket stringer. ‘It’s a highly important part of performance <span class="v b2" data-word="maximisation" data-level="b2">maximisation</span>.’ <span class="v b2" data-word="consequently" data-level="b2">Consequently</span>, the specific rackets used by the world’s <span class="v b2" data-word="elite" data-level="b2">elite</span> are not actually readily available to the public; rather, each racket is <span class="v b2" data-word="individually" data-level="b2">individually</span> made to suit the player who uses it. Take the US professional tennis players Mike and Bob Bryan, for example: ‘We’re very <span class="v c1" data-word="particular" data-level="c1">particular</span> with our racket <span class="v b2" data-word="specifications" data-level="b2">specifications</span>,’ they say. ‘All our rackets are sent from our <span class="v b2" data-word="manufacturer" data-level="b2">manufacturer</span> to Tampa, Florida, where our <span class="v b1" data-word="frame" data-level="b1">frames</span> go through a … thorough <span class="v c1" data-word="customisation" data-level="c1">customisation</span> process.’ They explain how they have <span class="v b2" data-word="adjusted" data-level="b2">adjusted</span> not only racket length, but even experimented with different kinds of <span class="v b2" data-word="paint" data-level="b2">paint</span>. The rackets they use now weigh more than the average model and also have a <span class="v b2" data-word="denser string pattern" data-level="b2">denser string pattern</span> (i.e. more crosses and mains).</p>
+        <p>The <span class="v b2" data-word="primary" data-level="b2">primary</span> reason for these modifications is simple: as the line between winning and losing becomes thinner and thinner, even these <span class="v b2" data-word="slight" data-level="b2">slight</span> changes become more and more important. As a result, players and their teams are becoming increasingly <span class="v c1" data-word="creative" data-level="c1">creative</span> with the modifications to their rackets as they look to <span class="v b2" data-word="maximise" data-level="b2">maximise</span> their <span class="v b2" data-word="competitive" data-level="b2">competitive</span> <span class="v b2" data-word="advantage" data-level="b2">advantage</span>.</p>
+        <p>Racket modifications mainly <span class="v b2" data-word="date back to" data-level="b2">date back to</span> the 1970s, when the <span class="v b1" data-word="amateur" data-level="b1">amateur</span> German tennis player Werner Fischer started playing with the so-called spaghetti-strung racket. It created a string bed that <span class="v b2" data-word="generated" data-level="b2">generated</span> so much <span class="v b2" data-word="topspin" data-level="b2">topspin</span> that it was quickly <span class="v b2" data-word="banned" data-level="b2">banned</span> by the International Tennis Federation. However, within a decade or two, racket modification became a <span class="v b2" data-word="regularity" data-level="b2">regularity</span>. Today it is, in many ways, an <span class="v b2" data-word="aspect" data-level="b2">aspect</span> of the game that is equal in <span class="v b2" data-word="significance" data-level="b2">significance</span> to nutrition or training.</p>
+        <p>Modifications can be divided into two <span class="v b2" data-word="categories" data-level="b2">categories</span>: those to the string bed and those to the racket <span class="v b1" data-word="frame" data-level="b1">frame</span>. The <span class="v b2" data-word="former" data-level="b2">former</span> is far more common than the <span class="v b2" data-word="latter" data-level="b2">latter</span>: the choice of the strings and the <span class="v b2" data-word="tension" data-level="b2">tension</span> with which they are installed is something that nearly all professional players <span class="v b2" data-word="experiment with" data-level="b2">experiment with</span>. They will <span class="v b2" data-word="continually" data-level="b2">continually</span> change it depending on various factors including the <span class="v b2" data-word="court surface" data-level="b2">court surface</span>, <span class="v b2" data-word="climatic" data-level="b2">climatic</span> conditions, and game styles. Some will even change it depending on how they feel at the time.</p>
+        <p>At one time, all tennis rackets were <span class="v b2" data-word="strung" data-level="b2">strung</span> with <span class="v b2" data-word="natural gut" data-level="b2">natural gut</span> made from the <span class="v b2" data-word="outer layer" data-level="b2">outer layer</span> of sheep or cow <span class="v b2" data-word="intestines" data-level="b2">intestines</span>. This all changed in the early 1990s with the <span class="v b2" data-word="development" data-level="b2">development</span> of <span class="v b2" data-word="synthetic" data-level="b2">synthetic</span> strings that were cheaper and more <span class="v b2" data-word="durable" data-level="b2">durable</span>. They are made from three materials: nylon (<span class="v b2" data-word="relatively" data-level="b2">relatively</span> durable and affordable), Kevlar (too stiff to be used alone) or co-polyester (polyester combined with <span class="v b2" data-word="additives" data-level="b2">additives</span> that <span class="v b2" data-word="enhance" data-level="b2">enhance</span> its performance). Even so, many professional players continue to use a ‘<span class="v b2" data-word="hybrid" data-level="b2">hybrid</span> set-up’, where a <span class="v b2" data-word="combination" data-level="b2">combination</span> of both <span class="v b2" data-word="synthetic" data-level="b2">synthetic</span> and natural strings are used.</p>
+        <p>Of the synthetics, co-polyester is by far the most widely used. It’s a perfect fit for the style of tennis now played, where players tend to <span class="v b2" data-word="battle it out" data-level="b2">battle it out</span> from the back of the court rather than coming to the net. Studies <span class="v b2" data-word="indicate" data-level="b2">indicate</span> that the average spin from a co-polyester string is 25% greater than that from natural string or other synthetics. In a sense, the development of co-polyester strings has <span class="v c1" data-word="revolutionised" data-level="c1">revolutionised</span> the game.</p>
+        <p>However, many players go beyond these basic <span class="v b2" data-word="adjustments" data-level="b2">adjustments</span> to the strings and make changes to the racket <span class="v b1" data-word="frame" data-level="b1">frame</span> itself. For example, much of <span class="v b2" data-word="the serving power" data-level="b2">the serving power</span> of US professional player Pete Sampras was <span class="v b2" data-word="attributed to" data-level="b2">attributed to</span> the <span class="v b2" data-word="addition" data-level="b2">addition</span> of four to five <span class="v b2" data-word="lead" data-level="b2">lead</span> weights onto his rackets, and today many professionals have the weight <span class="v b2" data-word="adjusted" data-level="b2">adjusted</span> during the manufacturing process.</p>
+        <p>Other changes to the <span class="v b1" data-word="frame" data-level="b1">frame</span> involve the <span class="v b1" data-word="handle" data-level="b1">handle</span>. Players have <span class="v b2" data-word="individual" data-level="b2">individual</span> <span class="v b2" data-word="preferences" data-level="b2">preferences</span> for the shape of the <span class="v b1" data-word="handle" data-level="b1">handle</span> and some will have the handle of one racket <span class="v b2" data-word="moulded" data-level="b2">moulded</span> onto the frame of a different racket. Other players make different changes. The professional Portuguese player Gonçalo Oliveira <span class="v b2" data-word="replaced" data-level="b2">replaced</span> the original <span class="v b1" data-word="grips" data-level="b1">grips</span> of his rackets with something thinner because they had <span class="v b2" data-word="previously" data-level="b2">previously</span> felt <span class="v b2" data-word="uncomfortable" data-level="b2">uncomfortable</span> to hold.</p>
+        <p>Racket <span class="v b2" data-word="customisation" data-level="b2">customisation</span> and modification have pushed the standards of the game to greater levels that few could have <span class="v b2" data-word="anticipated" data-level="b2">anticipated</span> in the days of natural strings and heavy, wooden frames, and it’s exciting to see what further developments there will be in the future.</p>
+
+        <!-- VOCABULARY TABLE (complete) -->
+        <table class="vocab-table" id="vocab-table">
+            <thead><tr><th>📖 Word</th><th>🔊 IPA</th><th>🇻🇳 Meaning</th><th>🔁 Synonym(s)</th></tr></thead>
+            <tbody id="vocab-table-body"></tbody>
+        </table>
+    </div>
+
+    <div class="quiz-section">
+        <div class="score-area">
+            <span><i class="fas fa-trophy"></i> IELTS READING SCORE</span>
+            <span class="score-badge" id="scoreDisplay">0 / 13</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-sync-alt"></i> Reset</button>
+        </div>
+        <div class="quiz-header-brand">
+            <i class="fas fa-chalkboard-teacher"></i> <strong>IELTS VĂN THẮNG - Academic Hub</strong> — <a href="https://www.facebook.com/nvtielts/" target="_blank">facebook.com/nvtielts</a>
+        </div>
+        <h1 style="font-size: 1.2rem; margin-bottom: 0.2rem;"><i class="fas fa-question-circle"></i> Reading Comprehension Quiz</h1>
+        <div id="quiz-container"></div>
+    </div>
+</div>
+
+<script>
+    // ========= VOCABULARY DATABASE (covers all highlighted words) =========
+    const vocabulary = [
+        { w: "ranked", lvl: "b2", en: "placed in a ranking", vn: "Xếp hạng", syn: "classified, positioned", ipa: "/ræŋkt/" },
+        { w: "standard", lvl: "b2", en: "level of quality", vn: "Tiêu chuẩn", syn: "benchmark, criterion", ipa: "/ˈstæn.dəd/" },
+        { w: "the likes of", lvl: "b2", en: "such as; examples of", vn: "Những người như", syn: "such as, for example", ipa: "phrase" },
+        { w: "to name just a few", lvl: "b2", en: "giving only some examples", vn: "Chỉ kể một vài", syn: "among others", ipa: "phrase" },
+        { w: "outsider", lvl: "b2", en: "person not expected to win", vn: "Người ngoài cuộc", syn: "underdog, newcomer", ipa: "/ˌaʊtˈsaɪ.dər/" },
+        { w: "former", lvl: "b2", en: "previous", vn: "Cựu, trước đây", syn: "earlier, prior", ipa: "/ˈfɔː.mər/" },
+        { w: "as to pass more or less", lvl: "b2", en: "almost completely", vn: "Hầu như", syn: "virtually, nearly", ipa: "phrase" },
+        { w: "racket", lvl: "b1", en: "tennis bat", vn: "Vợt tennis", syn: "bat, racquet", ipa: "/ˈræk.ɪt/" },
+        { w: "crosses", lvl: "b2", en: "horizontal strings", vn: "Dây ngang", syn: "horizontals", ipa: "/ˈkrɒs.ɪz/" },
+        { w: "paint", lvl: "b2", en: "coloured coating", vn: "Sơn", syn: "coating, colour", ipa: "/peɪnt/" },
+        { w: "denser string pattern", lvl: "b2", en: "more tightly woven strings", vn: "Mật độ dây dày hơn", syn: "tighter string bed", ipa: "phrase" },
+        { w: "slight", lvl: "b2", en: "small in degree", vn: "Nhỏ, không đáng kể", syn: "minor, negligible", ipa: "/slaɪt/" },
+        { w: "topspin", lvl: "b2", en: "forward rotation", vn: "Xoáy trên", syn: "spin", ipa: "/ˈtɒp.spɪn/" },
+        { w: "latter", lvl: "b2", en: "the second of two", vn: "Cái sau", syn: "second-mentioned", ipa: "/ˈlæt.ər/" },
+        { w: "court surface", lvl: "b2", en: "type of playing ground", vn: "Mặt sân", syn: "playing surface", ipa: "phrase" },
+        { w: "strung", lvl: "b2", en: "fitted with strings", vn: "Được lên dây", syn: "threaded", ipa: "/strʌŋ/" },
+        { w: "natural gut", lvl: "b2", en: "natural string material", vn: "Dây tự nhiên", syn: "catgut", ipa: "/ˈnætʃ.ər.əl ɡʌt/" },
+        { w: "outer layer", lvl: "b2", en: "external covering", vn: "Lớp bên ngoài", syn: "external coat", ipa: "phrase" },
+        { w: "the serving power", lvl: "b2", en: "strength of serve", vn: "Sức mạnh giao bóng", syn: "serve strength", ipa: "phrase" },
+        { w: "lead", lvl: "b2", en: "heavy metal", vn: "Chì", syn: "Pb", ipa: "/led/" },
+        { w: "incredible", lvl: "b2", en: "hard to believe", vn: "Đáng kinh ngạc", syn: "unbelievable", ipa: "/ɪnˈkred.ə.bəl/" },
+        { w: "achievement", lvl: "b2", en: "something accomplished", vn: "Thành tựu", syn: "accomplishment", ipa: "/əˈtʃiːv.mənt/" },
+        { w: "remarkable", lvl: "b2", en: "extraordinary", vn: "Đáng chú ý", syn: "notable", ipa: "/rɪˈmɑː.kə.bəl/" },
+        { w: "competing", lvl: "b2", en: "taking part in contest", vn: "Cạnh tranh", syn: "contending", ipa: "/kəmˈpiː.tɪŋ/" },
+        { w: "tournaments", lvl: "b2", en: "sports competitions", vn: "Giải đấu", syn: "championships", ipa: "/ˈtʊə.nə.mənts/" },
+        { w: "transformation", lvl: "b2", en: "dramatic change", vn: "Sự biến đổi", syn: "metamorphosis", ipa: "/ˌtræns.fəˈmeɪ.ʃən/" },
+        { w: "visible", lvl: "b2", en: "able to be seen", vn: "Có thể thấy", syn: "perceptible", ipa: "/ˈvɪz.ə.bəl/" },
+        { w: "publicised", lvl: "b2", en: "made known", vn: "Được công khai", syn: "advertised", ipa: "/ˈpʌb.lɪ.saɪzd/" },
+        { w: "coaching", lvl: "b2", en: "training", vn: "Huấn luyện", syn: "instruction", ipa: "/ˈkəʊ.tʃɪŋ/" },
+        { w: "subtle", lvl: "b2", en: "not obvious", vn: "Tinh tế", syn: "delicate", ipa: "/ˈsʌt.əl/" },
+        { w: "unnoticed", lvl: "b2", en: "not seen", vn: "Không được chú ý", syn: "ignored", ipa: "/ʌnˈnəʊ.tɪst/" },
+        { w: "mains", lvl: "b2", en: "vertical strings", vn: "Dây dọc", syn: "verticals", ipa: "/meɪnz/" },
+        { w: "synthetic", lvl: "b2", en: "man-made", vn: "Tổng hợp", syn: "artificial", ipa: "/sɪnˈθet.ɪk/" },
+        { w: "underestimated", lvl: "b2", en: "regarded too low", vn: "Đánh giá thấp", syn: "undervalued", ipa: "/ˌʌn.dəˈres.tɪ.meɪ.tɪd/" },
+        { w: "modification", lvl: "b2", en: "small change", vn: "Sự sửa đổi", syn: "adjustment", ipa: "/ˌmɒd.ɪ.fɪˈkeɪ.ʃən/" },
+        { w: "tweak", lvl: "b2", en: "fine-tune", vn: "Điều chỉnh nhỏ", syn: "adjust", ipa: "/twiːk/" },
+        { w: "customised", lvl: "b2", en: "made to order", vn: "Tùy chỉnh", syn: "personalised", ipa: "/ˈkʌs.tə.maɪzd/" },
+        { w: "maximisation", lvl: "c1", en: "making as large as possible", vn: "Tối đa hóa", syn: "optimisation", ipa: "/ˌmæk.sɪ.maɪˈzeɪ.ʃən/" },
+        { w: "elite", lvl: "b2", en: "best players", vn: "Tinh hoa", syn: "top", ipa: "/iˈliːt/" },
+        { w: "specifications", lvl: "b2", en: "detailed requirements", vn: "Thông số kỹ thuật", syn: "particulars", ipa: "/ˌspes.ɪ.fɪˈkeɪ.ʃənz/" },
+        { w: "thorough", lvl: "b2", en: "complete", vn: "Kỹ lưỡng", syn: "exhaustive", ipa: "/ˈθʌr.ə/" },
+        { w: "competitive advantage", lvl: "b2", en: "edge over rivals", vn: "Lợi thế cạnh tranh", syn: "superiority", ipa: "phrase" },
+        { w: "banned", lvl: "b2", en: "prohibited", vn: "Bị cấm", syn: "forbidden", ipa: "/bænd/" },
+        { w: "regularity", lvl: "b2", en: "frequency", vn: "Tính thường xuyên", syn: "commonness", ipa: "/ˌreɡ.jəˈlær.ə.ti/" },
+        { w: "nutrition", lvl: "b2", en: "food intake", vn: "Dinh dưỡng", syn: "nourishment", ipa: "/njuːˈtrɪʃ.ən/" },
+        { w: "training", lvl: "b2", en: "practice", vn: "Đào tạo", syn: "coaching", ipa: "/ˈtreɪ.nɪŋ/" },
+        { w: "tension", lvl: "b2", en: "tightness", vn: "Độ căng", syn: "stress", ipa: "/ˈten.ʃən/" },
+        { w: "climatic", lvl: "b2", en: "related to climate", vn: "Thuộc khí hậu", syn: "weather", ipa: "/klaɪˈmæt.ɪk/" },
+        { w: "intestines", lvl: "b2", en: "digestive tubes", vn: "Ruột", syn: "bowels", ipa: "/ɪnˈtes.tɪnz/" },
+        { w: "durable", lvl: "b2", en: "long-lasting", vn: "Bền", syn: "sturdy", ipa: "/ˈdjʊə.rə.bəl/" },
+        { w: "hybrid", lvl: "b2", en: "mixture", vn: "Lai ghép", syn: "composite", ipa: "/ˈhaɪ.brɪd/" },
+        { w: "revolutionised", lvl: "c1", en: "changed completely", vn: "Cách mạng hóa", syn: "transformed", ipa: "/ˌrev.əˈluː.ʃən.aɪzd/" },
+        { w: "manufacturing", lvl: "b2", en: "production", vn: "Sản xuất", syn: "fabrication", ipa: "/ˌmæn.jəˈfæk.tʃə.rɪŋ/" },
+        { w: "handle", lvl: "b1", en: "part you hold", vn: "Tay cầm", syn: "grip", ipa: "/ˈhæn.dəl/" },
+        { w: "moulded", lvl: "b2", en: "shaped", vn: "Đúc khuôn", syn: "formed", ipa: "/məʊldɪd/" },
+        { w: "grips", lvl: "b2", en: "handles", vn: "Tay nắm", syn: "handgrips", ipa: "/ɡrɪps/" },
+        { w: "customisation", lvl: "b2", en: "personalisation", vn: "Tùy chỉnh", syn: "adaptation", ipa: "/ˌkʌs.tə.maɪˈzeɪ.ʃən/" },
+        { w: "previously", lvl: "b1", en: "before now", vn: "Trước đây", syn: "earlier", ipa: "/ˈpriː.vi.əs.li/" },
+        { w: "regarded", lvl: "b2", en: "considered", vn: "Coi như", syn: "viewed", ipa: "/rɪˈɡɑː.dɪd/" },
+        { w: "major", lvl: "b2", en: "important", vn: "Lớn", syn: "significant", ipa: "/ˈmeɪ.dʒər/" },
+        { w: "account for", lvl: "b2", en: "explain", vn: "Giải thích", syn: "justify", ipa: "phrase" },
+        { w: "addition", lvl: "b2", en: "something added", vn: "Sự bổ sung", syn: "supplement", ipa: "/əˈdɪʃ.ən/" },
+        { w: "preferred", lvl: "b2", en: "liked better", vn: "Ưa thích", syn: "favored", ipa: "/prɪˈfɜːd/" },
+        { w: "consists of", lvl: "b2", en: "is made up of", vn: "Bao gồm", syn: "comprises", ipa: "phrase" },
+        { w: "switched", lvl: "b2", en: "changed", vn: "Chuyển đổi", syn: "shifted", ipa: "/swɪtʃt/" },
+        { w: "importance", lvl: "b2", en: "significance", vn: "Tầm quan trọng", syn: "weight", ipa: "/ɪmˈpɔː.təns/" },
+        { w: "specific", lvl: "b2", en: "particular", vn: "Cụ thể", syn: "exact", ipa: "/spəˈsɪf.ɪk/" },
+        { w: "consequently", lvl: "b2", en: "as a result", vn: "Do đó", syn: "therefore", ipa: "/ˈkɒn.sɪ.kwənt.li/" },
+        { w: "individually", lvl: "b2", en: "separately", vn: "Riêng lẻ", syn: "personally", ipa: "/ˌɪn.dɪˈvɪdʒ.u.ə.li/" },
+        { w: "particular", lvl: "c1", en: "specific; demanding", vn: "Đặc biệt", syn: "fussy", ipa: "/pəˈtɪk.jə.lər/" },
+        { w: "adjusted", lvl: "b2", en: "changed slightly", vn: "Điều chỉnh", syn: "modified", ipa: "/əˈdʒʌs.tɪd/" },
+        { w: "experimented", lvl: "b2", en: "tried new ideas", vn: "Thử nghiệm", syn: "tested", ipa: "/ɪkˈsper.ɪ.men.tɪd/" },
+        { w: "primary", lvl: "b2", en: "most important", vn: "Chính", syn: "main", ipa: "/ˈpraɪ.mər.i/" },
+        { w: "creative", lvl: "c1", en: "inventive", vn: "Sáng tạo", syn: "innovative", ipa: "/kriˈeɪ.tɪv/" },
+        { w: "maximise", lvl: "b2", en: "increase to greatest", vn: "Tối đa hóa", syn: "optimize", ipa: "/ˈmæk.sɪ.maɪz/" },
+        { w: "competitive", lvl: "b2", en: "related to competition", vn: "Cạnh tranh", syn: "rival", ipa: "/kəmˈpet.ɪ.tɪv/" },
+        { w: "advantage", lvl: "b2", en: "benefit", vn: "Lợi thế", syn: "edge", ipa: "/ədˈvɑːn.tɪdʒ/" },
+        { w: "date back to", lvl: "b2", en: "originate from", vn: "Có từ", syn: "stem from", ipa: "phrase" },
+        { w: "amateur", lvl: "b1", en: "non-professional", vn: "Nghiệp dư", syn: "novice", ipa: "/ˈæm.ə.tər/" },
+        { w: "generated", lvl: "b2", en: "produced", vn: "Tạo ra", syn: "caused", ipa: "/ˈdʒen.ə.reɪ.tɪd/" },
+        { w: "aspect", lvl: "b2", en: "part, feature", vn: "Khía cạnh", syn: "facet", ipa: "/ˈæs.pekt/" },
+        { w: "significance", lvl: "b2", en: "importance", vn: "Tầm quan trọng", syn: "consequence", ipa: "/sɪɡˈnɪf.ɪ.kəns/" },
+        { w: "categories", lvl: "b2", en: "classes", vn: "Loại", syn: "divisions", ipa: "/ˈkæt.ə.ɡər.iz/" },
+        { w: "experiment with", lvl: "b2", en: "try out", vn: "Thử nghiệm", syn: "test", ipa: "phrase" },
+        { w: "continually", lvl: "b2", en: "repeatedly", vn: "Liên tục", syn: "constantly", ipa: "/kənˈtɪn.ju.ə.li/" },
+        { w: "development", lvl: "b2", en: "progress", vn: "Phát triển", syn: "evolution", ipa: "/dɪˈvel.əp.mənt/" },
+        { w: "relatively", lvl: "b2", en: "in comparison", vn: "Tương đối", syn: "comparatively", ipa: "/ˈrel.ə.tɪv.li/" },
+        { w: "additives", lvl: "b2", en: "substances added", vn: "Phụ gia", syn: "supplements", ipa: "/ˈæd.ɪ.tɪvz/" },
+        { w: "enhance", lvl: "b2", en: "improve", vn: "Tăng cường", syn: "boost", ipa: "/ɪnˈhɑːns/" },
+        { w: "combination", lvl: "b2", en: "mixture", vn: "Sự kết hợp", syn: "blend", ipa: "/ˌkɒm.bɪˈneɪ.ʃən/" },
+        { w: "battle it out", lvl: "b2", en: "fight until one wins", vn: "Đấu tới cùng", syn: "compete fiercely", ipa: "phrase" },
+        { w: "indicate", lvl: "b2", en: "show", vn: "Chỉ ra", syn: "suggest", ipa: "/ˈɪn.dɪ.keɪt/" },
+        { w: "adjustments", lvl: "b2", en: "small changes", vn: "Điều chỉnh", syn: "modifications", ipa: "/əˈdʒʌst.mənts/" },
+        { w: "attributed to", lvl: "b2", en: "credited to", vn: "Quy cho", syn: "ascribed to", ipa: "phrase" },
+        { w: "individual", lvl: "b2", en: "personal", vn: "Cá nhân", syn: "separate", ipa: "/ˌɪn.dɪˈvɪdʒ.u.əl/" },
+        { w: "preferences", lvl: "b2", en: "likings", vn: "Sở thích", syn: "choices", ipa: "/ˈpref.ər.əns.ɪz/" },
+        { w: "replaced", lvl: "b2", en: "took the place of", vn: "Thay thế", syn: "substituted", ipa: "/rɪˈpleɪst/" },
+        { w: "uncomfortable", lvl: "b2", en: "causing unease", vn: "Khó chịu", syn: "uneasy", ipa: "/ʌnˈkʌmf.tə.bəl/" },
+        { w: "anticipated", lvl: "b2", en: "expected", vn: "Dự đoán", syn: "foreseen", ipa: "/ænˈtɪs.ɪ.peɪ.tɪd/" }
+    ];
+
+    // Build vocabulary table
+    const tbodyElem = document.getElementById("vocab-table-body");
+    vocabulary.forEach(item => {
+        const badge = `<span class="level-badge" style="background:var(--${item.lvl}-color);color:white;">${item.lvl.toUpperCase()}</span>`;
+        tbodyElem.innerHTML += `<tr><td class="word-cell"><b style="color:var(--${item.lvl}-color)">${item.w}</b> ${badge}</td><td><i>${item.ipa}</i></td><td><b>${item.vn}</b></td><td>${item.syn}</td></tr>`;
+    });
+
+    // Tooltip functions
+    let activeTooltip = null;
+    let tooltipTimeout = null;
+
+    function getTooltipContent(wordKey) {
+        const entry = vocabulary.find(v => v.w.toLowerCase() === wordKey.toLowerCase());
+        if (entry) {
+            return `<b>📌 ${entry.w} (${entry.lvl.toUpperCase()})</b><i>${entry.ipa}</i><br>🇬🇧 ${entry.en}<br>🇻🇳 ${entry.vn}<br><div class="synonym">🔁 ${entry.syn}</div>`;
+        }
+        return `<b>🔍 ${wordKey}</b><br>Click for full definition.`;
+    }
+
+    function createTooltip(content, target) {
+        const rect = target.getBoundingClientRect();
+        const div = document.createElement('div');
+        div.className = 'dynamic-tooltip';
+        div.innerHTML = content;
+        document.body.appendChild(div);
+        const tr = div.getBoundingClientRect();
+        let top = rect.top - tr.height - 8, left = rect.left + rect.width/2 - tr.width/2;
+        if (top < 8) top = rect.bottom + 8;
+        if (left < 8) left = 8;
+        if (left + tr.width > window.innerWidth - 8) left = window.innerWidth - tr.width - 8;
+        div.style.top = `${top}px`;
+        div.style.left = `${left}px`;
+        return div;
+    }
+
+    function showTooltip(target, word) {
+        if (tooltipTimeout) clearTimeout(tooltipTimeout);
+        if (activeTooltip) activeTooltip.remove();
+        activeTooltip = createTooltip(getTooltipContent(word), target);
+        // auto-hide after 4 seconds
+        tooltipTimeout = setTimeout(() => {
+            if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; }
+        }, 4000);
+    }
+
+    function hideTooltipDelayed() {
+        if (tooltipTimeout) clearTimeout(tooltipTimeout);
+        tooltipTimeout = setTimeout(() => {
+            if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; }
+        }, 200);
+    }
+
+    // Attach events to all highlighted words
+    document.querySelectorAll('.v').forEach(el => {
+        const word = el.getAttribute('data-word');
+        if (!word) return;
+        // Hover: show tooltip
+        el.addEventListener('mouseenter', (e) => {
+            if (tooltipTimeout) clearTimeout(tooltipTimeout);
+            if (activeTooltip) activeTooltip.remove();
+            showTooltip(e.currentTarget, word);
+        });
+        el.addEventListener('mouseleave', () => {
+            hideTooltipDelayed();
+        });
+        // Click: show tooltip AND speak pronunciation
+        el.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (tooltipTimeout) clearTimeout(tooltipTimeout);
+            if (activeTooltip) activeTooltip.remove();
+            showTooltip(e.currentTarget, word);
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(word);
+            utterance.lang = 'en-GB';
+            window.speechSynthesis.speak(utterance);
+        });
+    });
+
+    // ========= IELTS QUIZ: TRUE/FALSE/NOT GIVEN (1-7) + NOTE COMPLETION (8-13) =========
+    const tfngStatements = [
+        { num: 1, text: "People had expected Andy Murray to become the world’s top tennis player for at least five years before 2016.", correct: "NOT GIVEN" },
+        { num: 2, text: "The change that Andy Murray made to his rackets attracted a lot of attention.", correct: "FALSE" },
+        { num: 3, text: "Most of the world’s top players take a professional racket stringer on tour with them.", correct: "NOT GIVEN" },
+        { num: 4, text: "Mike and Bob Bryan use rackets that are light in comparison to the majority of rackets.", correct: "FALSE" },
+        { num: 5, text: "Werner Fischer played with a spaghetti-strung racket that he designed himself.", correct: "NOT GIVEN" },
+        { num: 6, text: "The weather can affect how professional players adjust the strings on their rackets.", correct: "TRUE" },
+        { num: 7, text: "It was believed that the change Pete Sampras made to his rackets contributed to his strong serve.", correct: "TRUE" }
+    ];
+
+    const noteAnswers = { 8: "paint", 9: "topspin", 10: "training", 11: "intestines", 12: "weights", 13: "grips" };
+    let userTFNG = {1:"",2:"",3:"",4:"",5:"",6:"",7:""};
+    let userNotes = {8:"",9:"",10:"",11:"",12:"",13:""};
+    let submitted = false;
+
+    function getTFNGExplanation(qNum, userAns, correctAns) {
+        const explanations = {
+            1: "Passage says five years earlier he was a 'talented outsider' but no mention of expectation → NOT GIVEN.",
+            2: "Passage: 'Another change was so subtle as to pass more or less unnoticed' → FALSE.",
+            3: "No information about most top players taking a stringer on tour → NOT GIVEN.",
+            4: "Passage: 'The rackets they use now weigh more than the average model' → FALSE.",
+            5: "Passage mentions he started playing with it, not that he designed it → NOT GIVEN.",
+            6: "'depending on various factors including climatic conditions' → TRUE.",
+            7: "'much of the serving power ... was attributed to the addition of lead weights' → TRUE."
+        };
+        return `${explanations[qNum]}<br><strong>Your answer: ${userAns || "(none)"} | Correct: ${correctAns}</strong>`;
+    }
+
+    function evaluateAnswers() {
+        submitted = true;
+        let totalScore = 0;
+        const tfngExpDiv = document.getElementById('tfng-explanations');
+        if(tfngExpDiv) tfngExpDiv.innerHTML = "";
+        tfngStatements.forEach(q => {
+            const userVal = userTFNG[q.num];
+            const isCorrect = (userVal === q.correct);
+            if(isCorrect) totalScore++;
+            const expHtml = `<div class="explanation-box show" style="margin-bottom:10px;"><strong>Q${q.num}: ${isCorrect ? '✅ Correct' : '❌ Incorrect'}</strong><br>${getTFNGExplanation(q.num, userVal, q.correct)}</div>`;
+            if(tfngExpDiv) tfngExpDiv.insertAdjacentHTML('beforeend', expHtml);
+        });
+        const notesExpDiv = document.getElementById('notes-explanations');
+        if(notesExpDiv) notesExpDiv.innerHTML = "";
+        for (let i=8; i<=13; i++) {
+            const userWord = userNotes[i] || "";
+            const correctWord = noteAnswers[i];
+            const isCorrect = (userWord === correctWord);
+            if(isCorrect) totalScore++;
+            let passageRef = "";
+            if(i===8) passageRef = "Paragraph 3: 'experimented with different kinds of paint' → answer: paint.";
+            if(i===9) passageRef = "Paragraph 5: 'generated so much topspin' → answer: topspin.";
+            if(i===10) passageRef = "Paragraph 5: 'equal in significance to nutrition or training' → answer: training.";
+            if(i===11) passageRef = "Paragraph 7: 'outer layer of sheep or cow intestines' → answer: intestines.";
+            if(i===12) passageRef = "Paragraph 9: 'addition of four to five lead weights' → answer: weights.";
+            if(i===13) passageRef = "Paragraph 10: 'replaced the original grips' → answer: grips.";
+            const exp = `<div class="explanation-box show" style="margin-bottom:10px;"><strong>Q${i}: ${isCorrect ? '✅ Correct' : '❌ Incorrect'}</strong><br>Your: "${userWord || 'blank'}" | Correct: "${correctWord}"<br>${passageRef}</div>`;
+            if(notesExpDiv) notesExpDiv.insertAdjacentHTML('beforeend', exp);
+        }
+        document.getElementById('scoreDisplay').innerText = `${totalScore} / 13`;
+        document.querySelectorAll('input[type="radio"], input[type="text"], .btn-submit').forEach(el => { if(el.id !== 'resetQuizBtn') el.disabled = true; });
+        const sb = document.getElementById('submitBtn'); if(sb) sb.disabled = true;
+    }
+
+    function renderQuiz() {
+        const container = document.getElementById('quiz-container');
+        if (!container) return;
+        let tfngHtml = `<div class="quiz-card"><div class="section-title">📌 Questions 1-7: TRUE / FALSE / NOT GIVEN</div>
+        <div class="ielts-instruction">
+            Do the following statements agree with the information given in Reading Passage?<br>
+            <strong>TRUE</strong> if statement agrees, <strong>FALSE</strong> if contradicts, <strong>NOT GIVEN</strong> if no information.
+        </div>
+        <table class="tfng-table"><thead><tr><th>Statement</th><th>TRUE</th><th>FALSE</th><th>NOT GIVEN</th></tr></thead><tbody>`;
+        tfngStatements.forEach(q => {
+            const selected = userTFNG[q.num];
+            tfngHtml += `<tr><td class="statement-cell"><strong>${q.num}.</strong> ${q.text}</td>
+            <td style="text-align:center"><input type="radio" name="tfng_${q.num}" value="TRUE" ${selected === "TRUE" ? "checked" : ""} ${submitted ? "disabled" : ""}></td>
+            <td style="text-align:center"><input type="radio" name="tfng_${q.num}" value="FALSE" ${selected === "FALSE" ? "checked" : ""} ${submitted ? "disabled" : ""}></td>
+            <td style="text-align:center"><input type="radio" name="tfng_${q.num}" value="NOT GIVEN" ${selected === "NOT GIVEN" ? "checked" : ""} ${submitted ? "disabled" : ""}></td>
+            </tr>`;
+        });
+        tfngHtml += `</tbody></table><div id="tfng-explanations"></div></div>`;
+        let notesHtml = `<div class="quiz-card"><div class="section-title">📝 Questions 8-13: Complete the notes (ONE WORD ONLY)</div>
+        <div class="ielts-instruction">Choose ONE WORD ONLY from the passage for each answer.</div>
+        <div style="font-size:0.72rem; line-height:1.6;">
+            <p><strong>The tennis racket and how it has changed</strong><br>
+            8. Mike and Bob Bryan made changes to the types of <span class="summary-input"><input type="text" id="note-8" placeholder="8" ${submitted ? "disabled" : ""} value="${userNotes[8]}"></span> used on their racket frames.<br>
+            9. Players were not allowed to use the spaghetti-strung racket because of the amount of <span class="summary-input"><input type="text" id="note-9" placeholder="9" ${submitted ? "disabled" : ""} value="${userNotes[9]}"></span> it created.<br>
+            10. Changes to rackets can be regarded as being as important as players’ diets or the <span class="summary-input"><input type="text" id="note-10" placeholder="10" ${submitted ? "disabled" : ""} value="${userNotes[10]}"></span> they do.<br>
+            11. All rackets used to have natural strings made from the <span class="summary-input"><input type="text" id="note-11" placeholder="11" ${submitted ? "disabled" : ""} value="${userNotes[11]}"></span> of animals.<br>
+            12. Pete Sampras had metal <span class="summary-input"><input type="text" id="note-12" placeholder="12" ${submitted ? "disabled" : ""} value="${userNotes[12]}"></span> put into the frames of his rackets.<br>
+            13. Gonçalo Oliveira changed the <span class="summary-input"><input type="text" id="note-13" placeholder="13" ${submitted ? "disabled" : ""} value="${userNotes[13]}"></span> on his racket handles.
+            </p>
+        </div>
+        <div id="notes-explanations"></div></div>`;
+        container.innerHTML = tfngHtml + notesHtml + `<button id="submitBtn" class="btn-submit" ${submitted ? "disabled" : ""}>✅ Check Answers & Explanations</button>`;
+        if (!submitted) {
+            tfngStatements.forEach(q => {
+                const radios = document.querySelectorAll(`input[name="tfng_${q.num}"]`);
+                radios.forEach(radio => radio.addEventListener('change', (e) => { if(e.target.checked) userTFNG[q.num] = e.target.value; }));
+            });
+            for (let i=8; i<=13; i++) {
+                const inp = document.getElementById(`note-${i}`);
+                if(inp) inp.addEventListener('input', (e) => { userNotes[i] = e.target.value.trim().toLowerCase(); });
+            }
+            document.getElementById('submitBtn')?.addEventListener('click', evaluateAnswers);
+        } else evaluateAnswers();
+    }
+    function resetAll() { submitted = false; userTFNG = {1:"",2:"",3:"",4:"",5:"",6:"",7:""}; userNotes = {8:"",9:"",10:"",11:"",12:"",13:""}; renderQuiz(); document.getElementById('scoreDisplay').innerText = "0 / 13"; }
+    document.getElementById('resetQuizBtn').addEventListener('click', resetAll);
+    renderQuiz();
+</script>
+</body>
+</html>
